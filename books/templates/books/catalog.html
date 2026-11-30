@@ -1,0 +1,56 @@
+
+{% extends 'books/base.html' %}
+{% block content %}
+
+<p style="color:#bd7446;font-weight:700;letter-spacing:2px;font-size:12px;">
+    THE COMMUNITY COLLECTION
+</p>
+
+<h1>Explore the library.</h1>
+<p style="color:#777;margin-bottom:25px;">
+    Find academic resources shared by students, for students.
+</p>
+
+<div class="grid">
+    {% for book in page_obj %}
+    <div class="card">
+        <span class="status">{{ book.status }}</span>
+
+        <h3>{{ book.title }}</h3>
+
+        <p>Author: {{ book.author }}</p>
+        <p>ISBN: {{ book.isbn }}</p>
+        <p>Edition: {{ book.edition }}</p>
+        <p>Copies: {{ book.copies }}</p>
+
+        <hr style="border:0;border-top:1px solid #eee;margin:18px 0;">
+
+        <p>Shared by {{ book.owner.username }}</p>
+
+        <a href="{% url 'book_detail' book.pk %}">
+            View book details →
+        </a>
+    </div>
+    {% empty %}
+    <div class="card">
+        <h3>No resources listed yet.</h3>
+        <p>Be the first student to share an academic resource.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page=1">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+    {% endif %}
+
+    <strong>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</strong>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next →</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+    {% endif %}
+</div>
+
+{% endblock %}

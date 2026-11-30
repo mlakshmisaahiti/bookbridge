@@ -1,0 +1,14 @@
+
+{% extends 'books/base.html' %}
+{% block content %}
+<h1>My Profile</h1>
+<h3>{{ user.username }}</h3>
+{% if profile_obj.avatar %}
+<img src="{{ profile_obj.avatar.url }}" width="120" alt="Profile avatar">
+{% endif %}
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Update Profile</button>
+</form>
+{% endblock %}

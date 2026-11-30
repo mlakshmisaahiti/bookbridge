@@ -1,0 +1,278 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #f8f6ef;
+    --green: #203c30;
+    --green-light: #e5ece5;
+    --orange: #bd7446;
+    --text: #252a26;
+    --muted: #777d75;
+    --white: #ffffff;
+    --border: #e8e5dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+nav {
+    background: var(--cream);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--green);
+}
+
+nav div {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+nav button {
+    margin: 0;
+    background: var(--green);
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 55px 7%;
+    min-height: 78vh;
+}
+
+.hero {
+    background: var(--green);
+    color: white;
+    padding: 100px 9%;
+    border-radius: 5px;
+    margin-bottom: 75px;
+    position: relative;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 1.15;
+    max-width: 650px;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: #d5dfd6;
+    font-size: 17px;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.btn, button {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 3px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover, button:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+}
+
+main > h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+main > h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.card {
+    background: var(--white);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #203c3010;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card a {
+    display: inline-block;
+    color: var(--orange);
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.status {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    padding: 5px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+form {
+    max-width: 650px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: 1px solid #deded5;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fdfdfb;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.pagination {
+    text-align: center;
+    margin: 45px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 9px 15px;
+    color: var(--green);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    margin: 4px;
+}
+
+.pagination a:hover {
+    background: var(--green);
+    color: white;
+}
+
+.message {
+    background: var(--green-light);
+    color: var(--green);
+    padding: 13px;
+    text-align: center;
+}
+
+footer {
+    background: var(--green);
+    color: #e7e9e2;
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav div {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    main {
+        padding: 30px 5%;
+    }
+
+    .hero {
+        padding: 55px 25px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}

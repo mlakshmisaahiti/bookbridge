@@ -1,0 +1,98 @@
+
+{% extends 'books/base.html' %}
+{% block content %}
+
+<section class="hero">
+    <p style="color:#d5b18a;letter-spacing:3px;font-size:12px;font-weight:700;">
+        THE STUDENT EXCHANGE COMMUNITY
+    </p>
+
+    <h1>Good books deserve<br>to be shared.</h1>
+
+    <p>
+        A community-driven space for students to discover,
+        exchange and give academic resources a second life.
+    </p>
+
+    <a class="btn" href="{% url 'catalog' %}">Explore the Collection →</a>
+
+    {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'add_book' %}"
+           style="background:transparent;border:1px solid white;margin-left:10px;">
+            List Your Book
+        </a>
+    {% else %}
+        <a class="btn" href="{% url 'signup' %}"
+           style="background:transparent;border:1px solid white;margin-left:10px;">
+            Join the Community
+        </a>
+    {% endif %}
+</section>
+
+<section style="margin-bottom:65px;">
+    <p style="color:#bd7446;font-weight:700;letter-spacing:2px;font-size:12px;">
+        HOW BOOKBRIDGE WORKS
+    </p>
+    <h2 style="font-size:35px;margin:10px 0 25px;">
+        Knowledge moves when we share.
+    </h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>01. Discover</h3>
+            <p>Explore textbooks, reference manuals and examination guides shared by fellow residents.</p>
+        </div>
+        <div class="card">
+            <h3>02. Connect</h3>
+            <p>Find resources that match your academic needs and send an inquiry to the listing owner.</p>
+        </div>
+        <div class="card">
+            <h3>03. Exchange</h3>
+            <p>Give books another reader and make learning more accessible within your community.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+        <div>
+            <p style="color:#bd7446;font-size:12px;font-weight:700;letter-spacing:2px;">
+                FROM THE COMMUNITY
+            </p>
+            <h2 style="font-size:34px;margin-top:5px;">Recently shared books</h2>
+        </div>
+        <a href="{% url 'catalog' %}" style="color:#bd7446;text-decoration:none;font-weight:700;">
+            View entire collection →
+        </a>
+    </div>
+
+    <div class="grid">
+        {% for book in books %}
+        <div class="card">
+            <span class="status">{{ book.status }}</span>
+            <h3>{{ book.title }}</h3>
+            <p>By {{ book.author }}</p>
+            <p>Edition {{ book.edition }} · {{ book.copies }} copies</p>
+            <a href="{% url 'book_detail' book.pk %}">Explore listing →</a>
+        </div>
+        {% empty %}
+        <div class="card">
+            <h3>Your community library starts here.</h3>
+            <p>No books have been listed yet. Be the first to contribute!</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'add_book' %}">List your first book →</a>
+            {% else %}
+                <a href="{% url 'signup' %}">Join BookBridge →</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section style="background:#e8e9df;padding:45px;margin-top:65px;text-align:center;">
+    <h2 style="font-size:32px;">Have books gathering dust?</h2>
+    <p style="margin:12px 0 22px;">Someone in your community might be looking for exactly what you have.</p>
+    <a class="btn" href="{% url 'add_book' %}">Share a Resource</a>
+</section>
+
+{% endblock %}
